@@ -9,20 +9,16 @@ skinparam activity {
   DiamondBorderColor Black
 }
 start
-:Выбрать пункт меню 4
-«Участвовать в проекте»;
-:Ввести ssNo сотрудника,
-номер проекта и количество часов;
-:university.findEmployeeBySsNo(ssNo);
-:university.findProjectById(id);
-if (Сотрудник — ResearchAssociate
-и проект найдены?) then (да)
+:Выбрать use case «Участвовать в проекте»;
+:Указать научного сотрудника, проект
+и количество часов;
+if (Сотрудник и проект найдены?) then (да)
   :ra.participateInProject(project, hours);
   :Создать объект Participation
   (ra, project, hours);
   :project.addParticipation(participation);
   :project.getTotalHours();
-  :Вывести сообщение о назначении
+  :Вывести подтверждение назначения
   и трудоёмкость проекта;
 else (нет)
   :Вывести сообщение об ошибке;

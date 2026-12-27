@@ -8,148 +8,66 @@ skinparam class {
   BorderColor Black
 }
 
-class University {
-  - name : String
-  - faculties : List<Faculty>
-  - projects : List<Project>
-  - courses : List<Course>
-  + University(name : String)
-  + getName() : String
-  + addFaculty(name : String) : Faculty
-  + addProject(project : Project)
-  + addCourse(course : Course)
-  + getFaculties() : List<Faculty>
-  + getProjects() : List<Project>
-  + getCourses() : List<Course>
-  + getNumberOfEmployees() : int
-  + getEmployees() : List<Employee>
-  + findEmployeeBySsNo(ssNo : int) : Employee
-  + findProjectById(id : int) : Project
-  + findCourseById(id : int) : Course
-}
-
 abstract class Employee {
   - {static} counter : int
   - ssNo : int
   - name : String
   - email : String
-  + {static} getCounter() : int
-  + getSsNo() : int
-  + getName() : String
-  + getEmail() : String
-  + setEmail(email : String)
-  + toString() : String
-  + {abstract} getTypeName() : String
+  + getCounter() : int
 }
 
 class AdministrativeEmployee {
-  + AdministrativeEmployee(name : String, email : String)
-  + getTypeName() : String
 }
 
 class ResearchAssociate {
-  - fieldOfStudy : String
-  - participations : List<Participation>
-  + ResearchAssociate(name : String, email : String, fieldOfStudy : String)
-  + getFieldOfStudy() : String
+  + fieldOfStudy : String
   + participateInProject(project : Project, hours : int)
-  + getParticipations() : List<Participation>
-  + getTotalHours() : int
-  + getTypeName() : String
 }
 
 class Lecturer {
   - courses : List<Course>
   + teach(course : Course)
-  + getCourses() : List<Course>
 }
 
 class Faculty {
   - name : String
-  - institutes : List<Institute>
   - dean : Employee
-  + getName() : String
   + addInstitute(name : String, address : String) : Institute
-  + addInstitute(institute : Institute)
   + setDean(dean : Employee)
-  + getDean() : Employee
-  + getInstitutes() : List<Institute>
 }
 
 class Institute {
   - name : String
   - address : String
-  - researchAssociates : List<ResearchAssociate>
-  + getName() : String
-  + getAddress() : String
   + addResearchAssociate(ra : ResearchAssociate)
-  + getResearchAssociates() : List<ResearchAssociate>
 }
 
 class Project {
-  - {static} nextId : int
-  - id : int
   - name : String
   - start : LocalDate
   - end : LocalDate
-  - participations : List<Participation>
-  + getId() : int
-  + getName() : String
-  + getStart() : LocalDate
-  + getEnd() : LocalDate
   + addParticipation(p : Participation)
-  + getParticipations() : List<Participation>
   + getTotalHours() : int
 }
 
 class Participation {
-  - researchAssociate : ResearchAssociate
-  - project : Project
   - hours : int
-  + getResearchAssociate() : ResearchAssociate
-  + getProject() : Project
   + getHours() : int
 }
 
 class Course {
-  - {static} nextId : int
   - id : int
   - name : String
   - hours : float
-  - lecturers : List<Lecturer>
-  + getId() : int
-  + getName() : String
-  + getHours() : float
-  + addLecturer(lecturer : Lecturer)
-  + getLecturers() : List<Lecturer>
 }
 
-class Main {
-  - {static} UNIVERSITY : University
-  + main(args : String[])
-  - {static} initDemoData()
-  - {static} printMenu()
-  - {static} printFaculties()
-  - {static} printEmployees()
-  - {static} printProjects()
-  - {static} assignParticipation(scanner : Scanner)
-  - {static} assignCourse(scanner : Scanner)
-  - {static} readInt(scanner : Scanner, prompt : String) : Integer
-  - {static} print(s : String)
-  - {static} println(s : String)
-}
-
-University "1" *-- "1..*" Faculty : состоит из >
-Faculty "1" *-- "1..*" Institute : разделён на >
-Employee "1" -- "0..1" Faculty : dean (leads) >
 Employee <|-- AdministrativeEmployee
 Employee <|-- ResearchAssociate
 ResearchAssociate <|-- Lecturer
+Employee "1" -- "0..1" Faculty : dean (leads) >
+Faculty "1" *-- "1..*" Institute : разделён на >
 Institute "1..*" o-- "1..*" ResearchAssociate : прикреплён
 ResearchAssociate "1..*" -- "0..*" Project : участвует
 (ResearchAssociate, Project) .. Participation
 Lecturer "1..*" -- "1..*" Course : teaches >
-Main o.. University : использует
-Main ..> ResearchAssociate : participateInProject()
-Main ..> Lecturer : teach()
 @enduml

@@ -9,30 +9,23 @@ skinparam usecase {
   ArrowColor Black
 }
 
-actor "Сотрудник\nуниверситета" as Emp
 actor "Административный\nперсонал" as Admin
 actor "Научный\nсотрудник" as Res
 actor "Преподаватель" as Lect
 
-Admin -|> Emp
-Res -|> Emp
-Lect -|> Res
-
 rectangle "Университетская информационная система" {
   usecase "Просмотреть факультеты\nи кафедры" as UC1
   usecase "Просмотреть список\nсотрудников" as UC2
-  usecase "Просмотреть проекты\nи участников" as UC3
-  usecase "Участвовать\nв проекте" as UC4
-  usecase "Указать количество\nчасов" as UC41
-  usecase "Вести учебный курс" as UC5
-  usecase "Подсчитать число\nсотрудников" as UC6
+  usecase "Подсчитать число\nсотрудников" as UC3
+  usecase "Просмотреть проекты\nи участников" as UC4
+  usecase "Участвовать в проекте\n(указать часы)" as UC5
+  usecase "Вести учебный курс" as UC6
 }
 
-Emp -- UC1
-Emp -- UC2
-Emp -- UC3
-Admin -- UC6
+Admin -- UC1
+Admin -- UC2
+Admin -- UC3
 Res -- UC4
-Lect -- UC5
-UC4 ..> UC41 : <<include>>
+Res -- UC5
+Lect -- UC6
 @enduml
