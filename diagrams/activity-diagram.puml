@@ -1,0 +1,31 @@
+@startuml
+title Use case «Участвовать в проекте» — диаграмма активности
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor White
+  BorderColor Black
+  ArrowColor Black
+  DiamondBackgroundColor White
+  DiamondBorderColor Black
+}
+start
+:Выбрать пункт меню 4
+«Участвовать в проекте»;
+:Ввести ssNo сотрудника,
+номер проекта и количество часов;
+:university.findEmployeeBySsNo(ssNo);
+:university.findProjectById(id);
+if (Сотрудник — ResearchAssociate
+и проект найдены?) then (да)
+  :ra.participateInProject(project, hours);
+  :Создать объект Participation
+  (ra, project, hours);
+  :project.addParticipation(participation);
+  :project.getTotalHours();
+  :Вывести сообщение о назначении
+  и трудоёмкость проекта;
+else (нет)
+  :Вывести сообщение об ошибке;
+endif
+stop
+@enduml

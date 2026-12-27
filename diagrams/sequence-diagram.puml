@@ -1,0 +1,37 @@
+@startuml
+title Use case «Участвовать в проекте» — диаграмма последовательности
+skinparam shadowing false
+skinparam sequence {
+  ArrowColor Black
+  LifeLineBorderColor Black
+  ParticipantBackgroundColor White
+  ParticipantBorderColor Black
+  ActorBorderColor Black
+}
+
+actor "Научный\nсотрудник" as User
+participant ":Main" as Main
+participant "ra\n:ResearchAssociate" as RA
+participant "project\n:Project" as P
+participant "participation\n:Participation" as Part
+
+User -> Main : пункт меню 4 «Участвовать в проекте»\n(ssNo, номер проекта, часы)
+Main -> Main : findEmployeeBySsNo(ssNo)
+Main -> Main : findProjectById(id)
+Main -> RA : participateInProject(project, hours)
+activate RA
+create Part
+RA -> Part : <<create>> new Participation(ra, project, hours)
+RA -> RA : participations.add(participation)
+RA -> P : addParticipation(participation)
+activate P
+P --> RA
+deactivate P
+RA --> Main
+deactivate RA
+Main -> P : getTotalHours()
+activate P
+P --> Main : hours
+deactivate P
+Main --> User : сообщение о назначении\nи трудоёмкость проекта
+@enduml
